@@ -257,7 +257,7 @@ const ASK_WHERE = [['medellin', 'Medellín', 'en Medellín'], ['apartado', 'Apar
 const picks = (name, title, list) => `<fieldset><legend>${title}</legend><div class="picks">${list.map(([v, t, say], i) => `<label><input type="radio" name="${name}" value="${v}" data-say="${say}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 const askText = `Hola, Dr. Diego. ${ASK[0][2]} Me gustaría una valoración ${ASK_WHERE[0][2]}.`;
 const ask = () => `
-<section class="wrap ask" id="mensaje" aria-labelledby="mensaje-t">
+<section class="ask" id="mensaje" aria-labelledby="mensaje-t">
   <div><h2 class="h2" id="mensaje-t">Cuéntale al doctor qué quieres</h2>
     ${picks('q-zona', '¿Qué te gustaría mejorar?', ASK)}
     ${picks('q-sede', '¿Dónde prefieres?', ASK_WHERE)}</div>
@@ -305,13 +305,14 @@ function home() {
   <div class="b-pic"><video data-loop="/assets/video/toxina-loop.mp4" poster="/assets/video/toxina.webp" muted loop playsinline preload="none" width="640" height="1138" aria-label="El doctor atiende a una paciente"></video></div>
 </section>
 
-<section class="wrap path" aria-labelledby="cita">
-  <h2 class="h2" id="cita">Así es tu primera cita</h2>
-  <ol>${FIRST_VISIT.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
-  <a class="btn" href="/contacto">Agendar valoración</a>
-</section>
-
-<section class="wrap where" aria-labelledby="donde">
+<div class="wrap visit">
+  <section class="rail" aria-labelledby="cita">
+    <h2 class="h3" id="cita">Así es tu primera cita</h2>
+    <ol>${FIRST_VISIT.map(([t, x], i) => `<li${i ? '' : ' class="on"'}><h3>${t}</h3><div><p>${x}</p></div></li>`).join('')}</ol>
+  </section>
+  <div class="visit-main">
+${ask()}
+<section class="where" aria-labelledby="donde">
   <h2 class="h2" id="donde">Medellín, Apartadó o desde donde estés</h2>
   <div class="where-grid">
     <a class="where-main" href="/sedes#medellin"><img src="/assets/img/consulta/nexus-recepcion.webp" alt="Recepción del consultorio Nexus en El Poblado" width="1024" height="889"><span><strong>Medellín</strong>${ADDRESS}</span></a>
@@ -319,8 +320,8 @@ function home() {
     <a href="/turismo"><strong>Desde otra ciudad o país</strong><span>Primero una valoración virtual. Luego planeamos tu viaje.</span></a>
   </div>
 </section>
-
-${ask()}
+  </div>
+</div>
 
 ${faqBlock(FAQ_HOME, 'Lo que más preguntan antes de venir')}`;
 }

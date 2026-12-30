@@ -122,6 +122,27 @@
     draw();
   }
 
+  /* Primera cita: la línea dorada y el paso activo avanzan con el scroll */
+  const rail = $('.rail');
+  if (rail && !reduce) {
+    const ol = $('ol', rail), li = $$('li', rail), wide = matchMedia('(min-width: 1001px)');
+    let tick = 0;
+    rail.classList.add('live');
+    const step = () => {
+      tick = 0;
+      const r = (wide.matches ? rail.parentElement : ol).getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, wide.matches
+        ? (innerHeight * 0.4 - r.top) / (r.height - innerHeight * 0.45)
+        : (innerHeight * 0.72 - r.top) / r.height));
+      ol.style.setProperty('--p', p);
+      const now = Math.min(li.length - 1, Math.floor(p * li.length));
+      li.forEach((x, i) => x.classList.toggle('on', i === now));
+    };
+    addEventListener('scroll', () => { tick = tick || requestAnimationFrame(step); }, { passive: true });
+    addEventListener('resize', step);
+    step();
+  }
+
   /* Mensaje de WhatsApp en dos toques */
   const askBox = $('#mensaje');
   if (askBox) {
