@@ -232,15 +232,21 @@ const faceMap = () => `
 
 // Tres deseos con pacientes reales; debajo, los tratamientos que llevan a cada uno
 const WISHES = [
-  ['deseo-perfil', 'Un perfil que te encante', 'Paciente de perfil después de su rinomodelación', ['rino', 'alectomia']],
-  ['deseo-labios', 'Labios que se roban la mirada', 'Paciente con los labios recién definidos', ['labios']],
-  ['deseo-rostro', 'Un rostro descansado', 'Paciente al natural después de su toxina botulínica', ['botox', 'ojeras', 'armonizacion', 'bio', 'laser']],
+  ['deseo-perfil', 'Tu nariz', 'La rinomodelación la perfila y armoniza sin pasar por un quirófano.', ['rino', 'alectomia']],
+  ['deseo-labios', 'Tus labios', 'Volumen y definición, sin exagerar.', ['labios']],
+  ['deseo-rostro', 'Tu rostro', 'Suaviza arrugas y ojeras sin perder tu expresión.', ['botox', 'ojeras', 'armonizacion', 'bio', 'laser']],
+];
+const FIRST_VISIT = [
+  ['Nos escribes', 'Eliges Medellín, Apartadó o valoración virtual.'],
+  ['El doctor te valora', 'Te dice qué necesitas y también qué no.'],
+  ['Recibes tu plan', 'Lo piensas y decides con calma.'],
+  ['Te acompaña', 'Con indicaciones y seguimiento después.'],
 ];
 const procLinks = ids => ids.map(id => `<a href="${procHref(id)}">${short(svc(id))}</a>`).join('');
 const wishes = () => `
-<div class="wishes">${WISHES.map(([img, title, alt, ids]) => `
-  <article><a class="wish-pic" href="${procHref(ids[0])}" tabindex="-1" aria-hidden="true"><img src="/assets/img/antes-despues/${img}.jpg" alt="${alt}"></a>
-    <h3>${title}</h3><p class="wish-links">${procLinks(ids)}</p></article>`).join('')}
+<div class="wishes">${WISHES.map(([img, title, text, ids]) => `
+  <article><a class="wish-pic" href="${procHref(ids[0])}" tabindex="-1" aria-hidden="true"><img src="/assets/img/antes-despues/${img}.jpg" alt=""></a>
+    <h3>${title}</h3><p class="wish-text">${text}</p><p class="wish-links">${procLinks(ids)}</p></article>`).join('')}
 </div>
 <div class="wish-end"><p class="wish-links"><span>Cuerpo y cabello</span>${procLinks(['crio', 'capilar'])}</p>
   <div class="acts"><a class="btn" href="/contacto">Agendar valoración</a><a class="btn btn-o" href="/procedimientos">Ver procedimientos</a></div></div>`;
@@ -252,8 +258,8 @@ function home() {
   <div class="wrap hero-in">
     <h1>Tu belleza, en&nbsp;manos seguras</h1>
     <div class="hero-side">
-      <p>Medicina estética en Medellín y Apartadó con el Dr. Diego Carrascal.</p>
-      <div class="acts"><a class="btn" href="/contacto">Agendar valoración</a><a class="btn btn-o" href="/resultados">Ver antes y después</a></div>
+      <p>Rinomodelación, labios y rejuvenecimiento facial sin cirugía, con resultados naturales. En Medellín y Apartadó.</p>
+      <div class="acts"><a class="btn" href="/contacto">Agendar valoración</a><a class="btn btn-o" href="/resultados">Ver resultados</a></div>
     </div>
   </div>
 </section>
@@ -265,30 +271,34 @@ function home() {
   <p><strong>Docente</strong>de otros médicos</p>
 </section>
 
-<section class="reels" aria-labelledby="videos">
-  <div class="wrap"><h2 class="h2" id="videos">Entra a la consulta</h2></div>
-  <div class="reel-row" tabindex="0" role="group" aria-label="Videos de la consulta">${['labios-resultado', 'rinomodelacion', 'toxina', 'labios-consulta'].map(video).join('')}</div>
-</section>
-
-${faceMap()}
-
 <section class="wrap list" aria-labelledby="lista">
-  <h2 class="h2" id="lista">¿Qué te gustaría realzar?</h2>
+  <div class="intro"><h2 class="h2" id="lista">¿Qué te gustaría mejorar?</h2><p>Elige lo que te preocupa y mira cómo te puede ayudar el doctor.</p></div>
   ${wishes()}
 </section>
 
-<section class="wrap doc" aria-labelledby="doctor">
+<section class="reels" aria-labelledby="videos">
+  <div class="wrap intro"><h2 class="h2" id="videos">Míralo en pacientes reales</h2><p>Así se ven los tratamientos en la consulta del doctor. <a href="/resultados">Ver antes y después</a></p></div>
+  <div class="reel-row" tabindex="0" role="group" aria-label="Videos de la consulta">${['labios-resultado', 'rinomodelacion', 'toxina', 'labios-consulta'].map(video).join('')}</div>
+</section>
+
+<section class="band" aria-labelledby="doctor"><div class="wrap doc">
   <img src="/assets/img/consulta/dr-diego.jpg" alt="Dr. Diego Carrascal con su uniforme médico">
   <div>
-    <h2 class="h2" id="doctor">Te atiende el doctor, de principio a fin</h2>
-    <blockquote><p>Mi trabajo no es transformar rostros, sino revelar tu mejor versión natural.</p><cite>Dr. Diego Carrascal</cite></blockquote>
-    <ul class="plain"><li>Médico, Universidad del Sinú</li><li>Máster en Medicina Estética, Universidad de Alcalá, Madrid</li><li>Diplomado en Medicina Estética, FUCS, Bogotá</li></ul>
+    <h2 class="h2" id="doctor">El médico que enseña a otros médicos</h2>
+    <p>El Dr. Diego Carrascal forma a otros profesionales en rinomodelación, labios y armonización facial. Esa misma experiencia es la que cuida tu rostro.</p>
+    <div class="class-pics"><img src="/assets/img/consulta/clase-demostracion.webp" alt="Demostración en vivo durante una clase" width="900" height="510"><img src="/assets/img/consulta/clase-grupo.webp" alt="Grupo de médicos en una formación" width="900" height="510"></div>
+    <ul class="plain"><li>Máster en Medicina Estética, Universidad de Alcalá, Madrid</li><li>Diplomado en Medicina Estética, FUCS, Bogotá</li></ul>
     <a class="more" href="/quienes-somos">Conocer al doctor</a>
   </div>
+</div></section>
+
+<section class="wrap steps" aria-labelledby="cita">
+  <div class="intro"><h2 class="h2" id="cita">Así es tu primera cita</h2><p>Primero te escucha y te examina. Tú decides después.</p></div>
+  <ol>${FIRST_VISIT.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
 </section>
 
 <section class="wrap where" aria-labelledby="donde">
-  <h2 class="h2" id="donde">Dónde te atiende</h2>
+  <h2 class="h2" id="donde">Medellín, Apartadó o desde donde estés</h2>
   <div class="where-grid">
     <a class="where-main" href="/sedes#medellin"><img src="/assets/img/consulta/nexus-recepcion.webp" alt="Recepción del consultorio Nexus en El Poblado" width="1024" height="889"><span><strong>Medellín</strong>${ADDRESS}</span></a>
     <a href="/sedes#apartado"><strong>Apartadó</strong><span>Consulta en la región de Urabá.</span></a>
@@ -296,7 +306,7 @@ ${faceMap()}
   </div>
 </section>
 
-${faqBlock(FAQ_HOME, 'Antes de escribirnos')}`;
+${faqBlock(FAQ_HOME, 'Lo que más preguntan antes de venir')}`;
 }
 
 /* ---------------- Procedimientos ---------------- */

@@ -96,14 +96,16 @@ export const FAQ_PROC = [
 ];
 
 export const FAQ_HOME = [
-  ['¿Qué tratamientos realiza el Dr. Diego Carrascal?',
-   'Botox, rinomodelación sin cirugía, armonización facial, relleno de labios, bioestimulación con Radiesse y Sculptra, relleno de ojeras, alectomía, criolipólisis, terapias capilares y láser CO₂.'],
+  ['¿Duele?',
+   'Depende del tratamiento. El botox, por ejemplo, se aplica con agujas muy finas en pocos minutos y la molestia suele ser mínima. En la valoración el doctor te explica qué puedes sentir en tu caso.'],
   ['¿Los resultados se ven naturales?',
    'Ese es el enfoque del doctor: resultados elegantes y armónicos que respetan tus rasgos. Cambios que se perciben, no se imponen.'],
-  ['¿Cómo sé qué tratamiento necesito?',
-   'Cada tratamiento inicia con una valoración médica especializada. El doctor analiza tu rostro y te indica únicamente lo que realmente necesitas.'],
+  ['¿Cuánto dura el resultado?',
+   'El botox suele mantenerse varios meses. El ácido hialurónico, que se usa en labios y nariz, se reabsorbe con el tiempo. La alectomía es permanente. El doctor te dice qué esperar en tu caso.'],
   ['¿Cuánto cuestan los tratamientos?',
    'El valor depende del procedimiento y de tu caso, y se define en la valoración médica. Escríbenos por WhatsApp para agendarla.'],
+  ['¿Qué tratamientos realiza el Dr. Diego Carrascal?',
+   'Botox, rinomodelación sin cirugía, armonización facial, relleno de labios, bioestimulación con Radiesse y Sculptra, relleno de ojeras, alectomía, criolipólisis, terapias capilares y láser CO₂.'],
   ['¿Dónde atiende el Dr. Diego Carrascal?',
    'En el Edificio Xerox, Cra. 43A #15 Sur 15, piso 8, El Poblado, Medellín, y en Apartadó (Urabá). Todos los días de 7:00 a. m. a 7:00 p. m.'],
 ];

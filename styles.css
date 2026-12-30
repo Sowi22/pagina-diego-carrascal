@@ -161,6 +161,13 @@ figcaption strong { display: block; color: var(--ink); font: 400 28px/1.2 var(--
 .wish-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
 .wish-end .wish-links { margin: 0; }
 
+.wish-text { margin-top: 8px; color: var(--ink-2); }
+.intro p { margin-top: 14px; max-width: 64ch; text-wrap: balance; color: var(--ink-2); font-size: 22px; line-height: 1.45; }
+.intro a { white-space: nowrap; color: var(--gold); text-underline-offset: 6px; }
+.band { padding-block: clamp(56px, 7vw, 104px); background: var(--bg-2); }
+.class-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; max-width: 560px; }
+.class-pics img { border-radius: var(--r); }
+
 /* Filtros de turismo */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { min-height: 48px; padding: 0 18px; border-radius: var(--r); box-shadow: inset 0 0 0 1px rgb(244 240 232 / .3); font-size: 18px; transition: background-color .2s, color .2s; }
