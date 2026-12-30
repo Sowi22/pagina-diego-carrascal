@@ -33,7 +33,8 @@
   addEventListener('pageshow', e => { if (e.persisted) { document.body.classList.remove('menu-open'); menu.inert = true; burger.setAttribute('aria-expanded', false); } });
 
   /* Videos de vista previa: cargan y se reproducen solo cuando se ven */
-  const loops = $$('video[data-loop]');
+  const curve = reduce ? null : $('#curve');
+  const loops = $$('video[data-loop]').filter(v => !curve || !curve.contains(v));
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
       if (isIntersecting) {
@@ -65,6 +66,75 @@
     Object.assign(f, { src: `https://www.instagram.com/reel/${b.dataset.reel}/embed/`, title: b.dataset.title, allow: 'autoplay; encrypted-media; fullscreen' });
     openPlayer(f, b.dataset.title);
   }));
+
+  /* Paneles de "¿Qué te gustaría mejorar?" */
+  const panels = $$('.panels article');
+  panels.forEach(a => {
+    const b = $('button', a);
+    const open = () => panels.forEach(x => {
+      x.classList.toggle('on', x === a);
+      $('button', x).setAttribute('aria-expanded', x === a);
+    });
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(); });
+    b.addEventListener('click', open);
+  });
+
+  /* Videos en curva: se arrastra, y solo se mueve el del centro */
+  if (curve) {
+    const clips = $$('.clip', curve), n = clips.length;
+    let now = Math.floor(n / 2), seen = false, from = null, moved = false;
+    curve.classList.add('curve');
+    const draw = () => {
+      const small = innerWidth <= 760, r = small ? 700 : 900, step = small ? 22 : 23;
+      clips.forEach((c, i) => {
+        const o = (i - now + n + 2) % n - 2;
+        c.style.transform = `translateZ(${r}px) rotateY(${-o * step}deg) translateZ(${-r}px)`;
+        c.classList.toggle('on', !o);
+        const v = $('video', c);
+        if (!v) return;
+        if (!o && seen) { if (!v.src) { v.muted = true; v.src = v.dataset.loop; } v.play().catch(() => {}); } else v.pause();
+      });
+    };
+    const go = i => { now = (i + n) % n; draw(); };
+    const nav = document.createElement('div');
+    nav.className = 'curve-nav';
+    nav.innerHTML = '<button type="button" aria-label="Video anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" aria-label="Video siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>';
+    curve.after(nav);
+    nav.firstChild.addEventListener('click', () => go(now - 1));
+    nav.lastChild.addEventListener('click', () => go(now + 1));
+    curve.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(now + d); } });
+    curve.addEventListener('pointerdown', e => { from = e.clientX; moved = false; });
+    addEventListener('pointerup', e => {
+      if (from === null) return;
+      const d = e.clientX - from; from = null;
+      if (Math.abs(d) > 40) { moved = true; go(now + (d < 0 ? 1 : -1)); }
+    });
+    addEventListener('pointercancel', () => { from = null; });
+    curve.addEventListener('dragstart', e => e.preventDefault());
+    /* Primer toque en un video lateral: lo trae al centro. En el del centro: abre el reproductor */
+    curve.addEventListener('click', e => {
+      const i = clips.indexOf(e.target.closest('.clip'));
+      if (moved || (i >= 0 && i !== now)) { e.stopPropagation(); e.preventDefault(); if (!moved) go(i); moved = false; }
+    }, true);
+    curve.addEventListener('focusin', e => { const i = clips.indexOf(e.target); if (i >= 0 && i !== now && e.target.matches(':focus-visible')) go(i); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; draw(); }).observe(curve);
+    addEventListener('resize', draw);
+    draw();
+  }
+
+  /* Mensaje de WhatsApp en dos toques */
+  const askBox = $('#mensaje');
+  if (askBox) {
+    const say = k => $(`input[name=${k}]:checked`, askBox).dataset.say;
+    const link = $('.chat .btn', askBox);
+    const write = () => {
+      const t = `Hola, Dr. Diego. ${say('q-zona')} Me gustaría una valoración ${say('q-sede')}.`;
+      $('.chat-msg', askBox).textContent = t;
+      link.href = `${link.href.split('?')[0]}?text=${encodeURIComponent(t)}`;
+    };
+    askBox.addEventListener('change', write);
+    write();
+  }
 
   /* Antes y después: la línea acompaña el scroll hasta que la persona la toma */
   const cmps = $$('.cmp').map(el => {

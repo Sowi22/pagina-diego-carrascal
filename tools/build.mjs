@@ -232,9 +232,10 @@ const faceMap = () => `
 
 // Tres deseos con pacientes reales; debajo, los tratamientos que llevan a cada uno
 const WISHES = [
-  ['deseo-perfil', 'Tu nariz', 'La rinomodelación la perfila y armoniza sin pasar por un quirófano.', ['rino', 'alectomia']],
-  ['deseo-labios', 'Tus labios', 'Volumen y definición, sin exagerar.', ['labios']],
-  ['deseo-rostro', 'Tu rostro', 'Suaviza arrugas y ojeras sin perder tu expresión.', ['botox', 'ojeras', 'armonizacion', 'bio', 'laser']],
+  ['antes-despues/deseo-perfil', 'Tu nariz', 'La rinomodelación la perfila y armoniza sin pasar por un quirófano.', ['rino', 'alectomia']],
+  ['antes-despues/deseo-labios', 'Tus labios', 'Volumen y definición, sin exagerar.', ['labios']],
+  ['antes-despues/deseo-rostro', 'Tu rostro', 'Suaviza arrugas y ojeras sin perder tu expresión.', ['botox', 'ojeras', 'armonizacion', 'bio', 'laser']],
+  ['srv-criolipolisis', 'Cuerpo y cabello', 'Criolipólisis para tu figura y terapias para tu cabello.', ['crio', 'capilar']],
 ];
 const FIRST_VISIT = [
   ['Nos escribes', 'Eliges Medellín, Apartadó o valoración virtual.'],
@@ -244,12 +245,26 @@ const FIRST_VISIT = [
 ];
 const procLinks = ids => ids.map(id => `<a href="${procHref(id)}">${short(svc(id))}</a>`).join('');
 const wishes = () => `
-<div class="wishes">${WISHES.map(([img, title, text, ids]) => `
-  <article><a class="wish-pic" href="${procHref(ids[0])}" tabindex="-1" aria-hidden="true"><img src="/assets/img/antes-despues/${img}.jpg" alt=""></a>
-    <h3>${title}</h3><p class="wish-text">${text}</p><p class="wish-links">${procLinks(ids)}</p></article>`).join('')}
+<div class="panels">${WISHES.map(([img, title, text, ids], i) => `
+  <article${i ? '' : ' class="on"'}><img src="/assets/img/${img}.jpg" alt="">
+    <button type="button" aria-expanded="${!i}"><h3>${title}</h3></button>
+    <div class="panel-in" data-t="${title}"><p>${text}</p><p class="wish-links">${procLinks(ids)}</p></div></article>`).join('')}
 </div>
-<div class="wish-end"><p class="wish-links"><span>Cuerpo y cabello</span>${procLinks(['crio', 'capilar'])}</p>
-  <div class="acts"><a class="btn" href="/contacto">Agendar valoración</a><a class="btn btn-o" href="/procedimientos">Ver procedimientos</a></div></div>`;
+<div class="acts panels-end"><a class="btn" href="/contacto">Agendar valoración</a><a class="btn btn-o" href="/procedimientos">Ver procedimientos</a></div>`;
+// Mensaje de WhatsApp en dos toques: script.js cambia el texto y el enlace según lo elegido
+const ASK = [['nariz', 'Mi nariz', 'Quiero mejorar mi nariz.'], ['labios', 'Mis labios', 'Quiero mejorar mis labios.'], ['ojeras', 'Mis ojeras', 'Quiero mejorar mis ojeras.'], ['arrugas', 'Mis arrugas', 'Quiero mejorar mis arrugas.'], ['no-se', 'No sé, quiero orientación', 'Quiero orientación para saber qué tratamiento me conviene.']];
+const ASK_WHERE = [['medellin', 'Medellín', 'en Medellín'], ['apartado', 'Apartadó', 'en Apartadó'], ['virtual', 'Virtual', 'virtual']];
+const picks = (name, title, list) => `<fieldset><legend>${title}</legend><div class="picks">${list.map(([v, t, say], i) => `<label><input type="radio" name="${name}" value="${v}" data-say="${say}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div></fieldset>`;
+const askText = `Hola, Dr. Diego. ${ASK[0][2]} Me gustaría una valoración ${ASK_WHERE[0][2]}.`;
+const ask = () => `
+<section class="wrap ask" id="mensaje" aria-labelledby="mensaje-t">
+  <div><h2 class="h2" id="mensaje-t">Cuéntale al doctor qué quieres</h2>
+    ${picks('q-zona', '¿Qué te gustaría mejorar?', ASK)}
+    ${picks('q-sede', '¿Dónde prefieres?', ASK_WHERE)}</div>
+  <div class="chat"><p class="chat-top"><img src="/assets/img/consulta/dr-diego.jpg" alt="">Dr. Diego Carrascal</p>
+    <p class="chat-msg" aria-live="polite">${askText}</p>
+    <a class="btn" href="${waLink(askText)}" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+</section>`;
 
 function home() {
   return `
@@ -278,19 +293,17 @@ function home() {
 
 <section class="reels" aria-labelledby="videos">
   <div class="wrap intro"><h2 class="h2" id="videos">Míralo en pacientes reales</h2><p>Así se ven los tratamientos en la consulta del doctor. <a href="/resultados">Ver antes y después</a></p></div>
-  <div class="reel-row" tabindex="0" role="group" aria-label="Videos de la consulta">${['labios-resultado', 'rinomodelacion', 'toxina', 'labios-consulta'].map(video).join('')}</div>
+  <div class="reel-row" id="curve" tabindex="0" role="group" aria-label="Videos de la consulta">${['labios-resultado', 'rinomodelacion', 'toxina', 'labios-consulta', 'laser-co2'].map(video).join('')}</div>
 </section>
 
-<section class="band" aria-labelledby="doctor"><div class="wrap doc">
-  <img src="/assets/img/consulta/dr-diego.jpg" alt="Dr. Diego Carrascal con su uniforme médico">
-  <div>
-    <h2 class="h2" id="doctor">El médico que enseña a otros médicos</h2>
-    <p>El Dr. Diego Carrascal forma a otros profesionales en rinomodelación, labios y armonización facial. Esa misma experiencia es la que cuida tu rostro.</p>
-    <div class="class-pics"><img src="/assets/img/consulta/clase-demostracion.webp" alt="Demostración en vivo durante una clase" width="900" height="510"><img src="/assets/img/consulta/clase-grupo.webp" alt="Grupo de médicos en una formación" width="900" height="510"></div>
-    <ul class="plain"><li>Máster en Medicina Estética, Universidad de Alcalá, Madrid</li><li>Diplomado en Medicina Estética, FUCS, Bogotá</li></ul>
-    <a class="more" href="/quienes-somos">Conocer al doctor</a>
-  </div>
-</div></section>
+<section class="wrap bento" aria-labelledby="doctor">
+  <div class="b-main"><img src="/assets/img/consulta/dr-diego.jpg" alt="Dr. Diego Carrascal con su uniforme médico">
+    <div><h2 class="h3" id="doctor">El médico que enseña a otros médicos</h2><p>Forma a otros profesionales en rinomodelación, labios y armonización facial. Esa misma experiencia es la que cuida tu rostro.</p><a class="more" href="/quienes-somos">Conocer al doctor</a></div></div>
+  <div class="b-pic"><img src="/assets/img/consulta/clase-demostracion.webp" alt="Demostración en vivo durante una clase" width="900" height="510"></div>
+  <p class="b-num"><strong>+10</strong>años de experiencia clínica</p>
+  <div class="b-gold"><p class="h3">Máster en Medicina Estética</p><p>Universidad de Alcalá, Madrid</p></div>
+  <div class="b-pic"><video data-loop="/assets/video/toxina-loop.mp4" poster="/assets/video/toxina.webp" muted loop playsinline preload="none" width="640" height="1138" aria-label="El doctor atiende a una paciente"></video></div>
+</section>
 
 <section class="wrap path" aria-labelledby="cita">
   <h2 class="h2" id="cita">Así es tu primera cita</h2>
@@ -306,6 +319,8 @@ function home() {
     <a href="/turismo"><strong>Desde otra ciudad o país</strong><span>Primero una valoración virtual. Luego planeamos tu viaje.</span></a>
   </div>
 </section>
+
+${ask()}
 
 ${faqBlock(FAQ_HOME, 'Lo que más preguntan antes de venir')}`;
 }
