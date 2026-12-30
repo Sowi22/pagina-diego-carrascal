@@ -258,16 +258,16 @@ function home() {
   <p><strong>Docente</strong>de otros médicos</p>
 </section>
 
+<section class="reels" aria-labelledby="videos">
+  <div class="wrap"><h2 class="h2" id="videos">Entra a la consulta</h2></div>
+  <div class="reel-row" tabindex="0" role="group" aria-label="Videos de la consulta">${['labios-resultado', 'rinomodelacion', 'toxina', 'labios-consulta'].map(video).join('')}</div>
+</section>
+
 ${faceMap()}
 
 <section class="wrap list" aria-labelledby="lista">
   <div class="list-head"><h2 class="h2" id="lista">Lo que hace el doctor</h2><a class="more" href="/procedimientos">Ver todos los procedimientos</a></div>
   ${procIndex()}
-</section>
-
-<section class="reels" aria-labelledby="videos">
-  <div class="wrap"><h2 class="h2" id="videos">Entra a la consulta</h2></div>
-  <div class="reel-row" tabindex="0" role="group" aria-label="Videos de la consulta">${['labios-resultado', 'rinomodelacion', 'toxina', 'labios-consulta'].map(video).join('')}</div>
 </section>
 
 <section class="wrap doc" aria-labelledby="doctor">
