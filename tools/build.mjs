@@ -258,16 +258,6 @@ function home() {
   <p><strong>Docente</strong>de otros médicos</p>
 </section>
 
-<section class="wrap proof" aria-labelledby="antes">
-  <div class="proof-head"><h2 class="big" id="antes">El antes y el después</h2><p>Arrastra la línea y compara.</p></div>
-  <div class="proof-grid">
-    ${compare('rostro-antes', 'rostro-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.', 'cmp-xl')}
-    ${compare('labios-2-antes', 'labios-2-despues', 'Labios', 'Volumen y color.')}
-    ${compare('labios-1-antes', 'labios-1-despues', 'Labios', 'Hidratación y definición.')}
-  </div>
-  <a class="more" href="/resultados">Ver todos los resultados</a>
-</section>
-
 ${faceMap()}
 
 <section class="wrap list" aria-labelledby="lista">
