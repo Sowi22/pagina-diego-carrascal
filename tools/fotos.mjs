@@ -25,6 +25,10 @@ const fotos = [
   ['deseo-perfil', 'video-perfil', '600:750:0:170', '960:1200'],
   ['deseo-labios', 'video-labios', '720:900:0:120', '960:1200'],
   ['deseo-rostro', 'video-rostro', '704:880:16:90', '960:1200'],
+  ['cita-1', 'cita-escribes', '540:405:0:400', '960:720'],
+  ['cita-2', 'cita-valoracion', '720:540:0:170', '960:720'],
+  ['cita-3', 'cita-plan', '720:540:0:270', '960:720'],
+  ['cita-4', 'cita-acompana', '720:540:0:425', '960:720'],
   ['toxina', 'aplicacion-loop', '720:600:0:280', '1260:1050'],
 ];
 for (const [out, src, crop, size, pre] of fotos)
