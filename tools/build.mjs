@@ -202,26 +202,29 @@ ${footer(p)}
 
 /* ---------------- Inicio ---------------- */
 
-// Puntos sobre la foto: id del punto, texto de la opción y tratamiento
+// Puntos sobre la foto: zona, nombre accesible, tratamiento y lo que se muestra al tocarla
 const MAP = [
-  ['frente', 'Líneas de la frente', 'botox'], ['ojos', 'Ojeras', 'ojeras'], ['nariz', 'Nariz', 'rino'],
-  ['labios', 'Labios', 'labios'], ['contorno', 'Contorno del rostro', 'armonizacion'], ['piel', 'Firmeza de la piel', 'bio'],
-  ['manchas', 'Manchas y cicatrices', 'laser'], ['cabello', 'Caída del cabello', 'capilar'], ['cuerpo', 'Grasa localizada', 'crio'],
+  ['labios', 'Labios', 'labios', () => compare('labios-2-antes', 'labios-2-despues', 'Labios', 'Volumen y color.')],
+  ['frente', 'Frente', 'botox', () => video('toxina')],
+  ['ojos', 'Ojeras', 'ojeras'],
+  ['nariz', 'Nariz', 'rino'],
+  ['piel', 'Mejilla', 'bio'],
+  ['contorno', 'Mandíbula', 'armonizacion', () => compare('rejuvenecimiento-antes', 'rejuvenecimiento-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado.')],
+  ['cabello', 'Cabello', 'capilar'],
 ];
 
 const faceMap = () => `
 <section class="map" aria-labelledby="mapa">
-  <div class="wrap map-grid">
-    <div class="map-copy">
-      <h2 class="h2" id="mapa">Toca lo que quieres mejorar</h2>
-      <div class="chips" role="group" aria-label="Zonas">${MAP.map(([z, t], i) => `<button type="button" data-zone="${z}" aria-pressed="${i === 2}">${t}</button>`).join('')}</div>
-      <div class="map-out" aria-live="polite">${MAP.map(([z, , id], i) => `
-        <article data-out="${z}"${i === 2 ? '' : ' hidden'}><h3>${short(svc(id))}</h3><p>${svc(id).line}</p><a class="btn btn-d" href="${procHref(id)}">Ver ${short(svc(id)).toLowerCase()}</a></article>`).join('')}
-      </div>
-    </div>
-    <div class="map-photo">
-      <img src="/assets/img/mapa-rostro.jpg" alt="Perfil de una mujer con las zonas que se pueden tratar">
-      ${MAP.map(([z, t], i) => `<button type="button" class="pin pin-${z}" data-zone="${z}" aria-pressed="${i === 2}" aria-label="${t}"></button>`).join('')}
+  <div class="map-photo">
+    <img src="/assets/img/mapa-rostro-2.jpg" alt="Perfil de una mujer. Cada punto muestra un tratamiento">
+    ${MAP.map(([z, t], i) => `<button type="button" class="pin pin-${z}" data-zone="${z}" aria-pressed="${!i}" aria-label="${t}"></button>`).join('')}
+  </div>
+  <div class="map-copy">
+    <h2 class="h2" id="mapa">Toca el rostro</h2>
+    <div class="map-out" aria-live="polite">${MAP.map(([z, , id, media], i) => `
+      <article data-out="${z}"${i ? ' hidden' : ''}><div class="map-media">${media ? media() : `<img src="/assets/${svc(id).img}" alt="${esc(short(svc(id)))}">`}</div>
+        <h3>${short(svc(id))}</h3><p>${svc(id).line}</p>
+        <div class="acts"><a class="btn" href="/contacto?proc=${id}">Agendar valoración</a><a class="btn btn-o" href="${procHref(id)}">Saber más</a></div></article>`).join('')}
     </div>
   </div>
 </section>`;

@@ -15,9 +15,6 @@
   --gold-d: #9b7f4e;
   --metal: linear-gradient(100deg, #b4945a, #ecd996 48%, #cfb06c 72%, #a98a55);
   --on-gold: #14110a;
-  --skin: #d9d8d6;
-  --skin-ink: #0b0d18;
-  --skin-ink-2: #4b4c55;
   --veil: rgb(8 9 14 / .72);
   --display: Margelin, Belleza, "Gill Sans", sans-serif;
   --text: Montserrat, system-ui, sans-serif;
@@ -61,7 +58,6 @@ h1, h2, h3, .big, .h2, .h3 { font-family: var(--display); font-weight: 400; text
 .btn-s { min-height: 44px; padding: 0 20px; font-size: 15px; }
 .btn-o { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(244 240 232 / .38); }
 .btn-o:hover { background-color: rgb(244 240 232 / .09); }
-.btn-d { background: var(--skin-ink); color: var(--ink); }
 .btn svg { flex: none; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
 .more { display: inline-block; padding: 10px 0; color: var(--gold); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
@@ -127,32 +123,28 @@ main > .creds { margin-top: 0; }
 figcaption { padding-top: 14px; font-size: 16px; color: var(--ink-2); line-height: 1.45; }
 figcaption strong { display: block; color: var(--ink); font: 400 24px/1.2 var(--display); }
 
-/* Mapa del rostro: la única sección clara */
-.map { background: var(--skin); color: var(--skin-ink); overflow: clip; }
-.map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
-.map-copy { padding: 72px 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips button { min-height: 44px; padding: 0 18px; border-radius: var(--r); box-shadow: inset 0 0 0 1px currentColor; font-size: 16px; font-weight: 500; transition: background-color .2s, color .2s; }
-.chips [aria-pressed=true] { background: var(--gold); color: var(--on-gold); box-shadow: none; }
-.map .chips { margin: 32px 0 36px; }
-.map .chips button { box-shadow: inset 0 0 0 1px rgb(11 13 24 / .3); }
-.map .chips button:hover { box-shadow: inset 0 0 0 1px var(--skin-ink); }
-.map .chips [aria-pressed=true] { background: var(--skin-ink); color: var(--ink); }
-.map :focus-visible { outline-color: var(--skin-ink); }
-.map-out { min-height: 210px; padding-top: 28px; border-top: 1px solid rgb(11 13 24 / .22); }
-.map-out h3 { font-size: 36px; line-height: 1.1; }
-.map-out p { margin: 8px 0 22px; color: var(--skin-ink-2); font-size: 18px; }
-.map-photo { position: relative; align-self: end; }
-.map-photo img { width: 100%; mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mix-blend-mode: multiply; }
-.pin { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; }
-.pin::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--skin-ink); transition: transform .3s var(--ease), background-color .2s; }
-.pin::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--skin-ink); transform: scale(.4); opacity: 0; transition: transform .4s var(--ease), opacity .3s; }
+/* Mapa del rostro: se toca la cara y al lado aparece el tratamiento */
+.map { display: grid; grid-template-columns: min(54%, 860px) minmax(0, 580px); justify-content: center; gap: clamp(32px, 4.5vw, 80px); align-items: center; padding-right: var(--gut); }
+.map-photo { position: relative; cursor: pointer; }
+.map-photo img { width: 100%; }
+.map-media { overflow: hidden; border-radius: var(--r); aspect-ratio: 16 / 10; background: var(--bg-3); }
+.map-media > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.map-media .cmp, .map-media .cmp-box, .map-media .clip { height: 100%; aspect-ratio: auto; }
+.map-media figcaption, .map-media .clip-cap { display: none; }
+.map-media .clip::after { display: none; }
+.map-media .clip video { object-position: 50% 42%; }
+.map-out { margin-top: 28px; }
+.map-out h3 { margin-top: 24px; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; }
+.map-out p { margin: 8px 0 24px; color: var(--ink-2); font-size: 18px; }
+.pin { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; }
+.pin::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px rgb(8 9 14 / .5), 0 2px 8px rgb(8 9 14 / .35); transition: transform .3s var(--ease), background-color .2s; }
+.pin::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ink); transform: scale(.4); opacity: 0; transition: transform .4s var(--ease), opacity .3s; }
 .pin:hover::before { transform: scale(1.3); }
-.pin[aria-pressed=true]::before { background: var(--gold); transform: scale(1.35); }
+.pin[aria-pressed=true]::before { background: var(--gold); transform: scale(1.4); }
 .pin[aria-pressed=true]::after { transform: none; opacity: 1; }
-.pin-frente { left: 74%; top: 25%; } .pin-ojos { left: 70%; top: 38.2%; } .pin-nariz { left: 74.5%; top: 44%; }
-.pin-labios { left: 69.5%; top: 50.6%; } .pin-contorno { left: 55%; top: 52%; } .pin-piel { left: 58%; top: 42.5%; }
-.pin-manchas { left: 60%; top: 34%; } .pin-cabello { left: 41%; top: 15%; } .pin-cuerpo { left: 60%; top: 93%; }
+.pin:focus-visible { outline-color: var(--bg); }
+.pin-frente { left: 74%; top: 33.3%; } .pin-ojos { left: 69%; top: 51.5%; } .pin-nariz { left: 74.5%; top: 58.5%; }
+.pin-labios { left: 69.5%; top: 67.5%; } .pin-contorno { left: 55%; top: 69.5%; } .pin-piel { left: 58%; top: 55%; } .pin-cabello { left: 41%; top: 20%; }
 
 /* Lista de procedimientos */
 .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: clamp(24px, 3.5vw, 48px); }
@@ -380,10 +372,16 @@ img[src*="rino-aplicacion"] { object-position: 50% 88%; }
   .hero-side { animation: subir 1.1s .35s var(--ease) both; }
   @supports (animation-timeline: view()) {
     .hero picture { animation: hundir linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
-    .proof-head, .map-copy, .list-head, .doc > div, .faq > *, .steps ol > li, .card, .where-grid > a, .facts > *, .tours > article, .days > li, .shots-grid > figure, .clip { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 42%; }
+    .proof-head, .list-head, .doc > div, .faq > *, .steps ol > li, .card, .where-grid > a, .facts > *, .tours > article, .days > li, .shots-grid > figure, .clip { animation: subir linear both; animation-timeline: view(); animation-range: entry 0% entry 42%; }
     .doc > img { animation: acercar linear both; animation-timeline: view(); animation-range: cover; }
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .map-out article { animation: aparecer .45s var(--ease); }
+  .pin[aria-pressed=false]::after { animation: llamar 2.8s var(--ease) infinite; }
+}
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } }
+@keyframes llamar { 0% { transform: scale(.4); opacity: .9; } 70%, 100% { transform: scale(1); opacity: 0; } }
 @keyframes llegar { from { opacity: 0; transform: scale(1.07); } }
 @keyframes subir { from { opacity: 0; transform: translateY(36px); } }
 @keyframes hundir { to { transform: translateY(12%); } }
@@ -424,14 +422,15 @@ img[src*="rino-aplicacion"] { object-position: 50% 88%; }
   .proof-grid .cmp:not(.cmp-xl) .cmp-l { left: 8px; }
   .proof-grid .cmp:not(.cmp-xl) .cmp-r { right: 8px; }
   .cmp-xl .cmp-box { flex: none; aspect-ratio: 4 / 5; min-height: 0; }
-  .closing .wrap, .map-grid, .doc, .doc-s, .doc-r, .faq, .facts, .px, .place, .two, .book, .where-grid { grid-template-columns: minmax(0, 1fr); }
-  .map-grid { gap: 0; }
+  .closing .wrap, .map, .doc, .doc-s, .doc-r, .faq, .facts, .px, .place, .two, .book, .where-grid { grid-template-columns: minmax(0, 1fr); }
+  .map { padding: 0; gap: 0; }
   .map-copy { display: contents; }
-  .map .h2 { padding-top: 48px; }
-  .map-photo { order: 1; align-self: auto; margin: 20px calc(-1 * var(--gut)) 0; }
-  .map .chips { order: 2; margin: 24px 0; }
-  .map-out { order: 3; padding-bottom: 48px; }
-  .map-out { min-height: 200px; }
+  .map .h2 { order: -1; margin: 0 var(--gut) 20px; }
+  .map-out { margin: 0; padding: 12px var(--gut) 0; }
+  .map-out article { display: flex; flex-direction: column; }
+  .map-out h3 { order: -1; margin: 6px 0 12px; }
+  .map-out p { margin: 14px 0 18px; }
+  .map-out .btn { flex: 1; padding: 0 16px; }
   .doc-r > img { order: 0; }
   .index a { grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto; gap: 2px 18px; padding: 12px 0; }
   .index img { display: block; grid-row: span 2; width: 76px; height: 88px; object-fit: cover; border-radius: var(--r); }

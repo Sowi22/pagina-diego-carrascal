@@ -90,14 +90,19 @@
     move();
   }
 
-  /* Mapa del rostro */
-  const map = $('.map');
-  if (map) map.addEventListener('click', e => {
-    const b = e.target.closest('[data-zone]');
-    if (!b) return;
-    $$('[data-zone]', map).forEach(x => x.setAttribute('aria-pressed', x.dataset.zone === b.dataset.zone));
-    $$('[data-out]', map).forEach(x => { x.hidden = x.dataset.out !== b.dataset.zone; });
-  });
+  /* Mapa del rostro: vale tocar un punto o cualquier parte de la cara (se elige el más cercano) */
+  const face = $('.map-photo');
+  if (face) {
+    const pins = $$('.pin', face);
+    face.addEventListener('click', e => {
+      const pin = e.target.closest('.pin') || pins.map(p => {
+        const r = p.getBoundingClientRect();
+        return [Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY), p];
+      }).sort((a, b) => a[0] - b[0])[0][1];
+      pins.forEach(p => p.setAttribute('aria-pressed', p === pin));
+      $$('[data-out]').forEach(x => { x.hidden = x.dataset.out !== pin.dataset.zone; });
+    });
+  }
 
   /* Turismo: filtro de planes */
   const filter = $('#tourFilter');
