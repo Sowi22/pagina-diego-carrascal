@@ -149,17 +149,30 @@ figcaption strong { display: block; color: var(--ink); font: 400 24px/1.2 var(--
 
 /* Lista de procedimientos */
 .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: clamp(24px, 3.5vw, 48px); }
-.index { position: relative; border-bottom: 1px solid var(--line); }
-.index a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 24px; min-height: 84px; border-top: 1px solid var(--line); text-decoration: none; }
-.index-n { font: 400 clamp(26px, 3.2vw, 44px)/1.1 var(--display); transition: transform .45s var(--ease), color .2s; }
-.index-t { color: var(--ink-2); }
-.index a:hover .index-n, .index a:focus-visible .index-n { transform: translateX(16px); color: var(--gold); }
-.index img { display: none; }
-@media (min-width: 1000px) and (hover: hover) {
-  .index img { display: block; position: absolute; right: 0; top: 50%; width: 270px; height: 340px; margin-top: -170px; object-fit: cover; border-radius: var(--r); opacity: 0; transform: scale(.96); pointer-events: none; transition: opacity .25s, transform .5s var(--ease); z-index: 1; }
-  .index a:hover img, .index a:focus-visible img { opacity: 1; transform: none; }
-  .index-t { padding-right: 290px; }
-  .index a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.index { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.index-row { display: contents; }
+.index a { position: relative; display: block; min-width: 0; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--r); background: var(--bg-3); text-decoration: none; }
+.index img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.index a::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(8 9 14 / .92)); }
+.index-n, .index-t { position: absolute; z-index: 1; left: 16px; right: 12px; bottom: 16px; }
+.index-n { font: 400 clamp(20px, 1.75vw, 25px)/1.12 var(--display); }
+.index-t { display: none; color: var(--ink); font-size: 16px; line-height: 1.35; }
+@media (min-width: 761px) and (max-width: 1099px) { .index a { aspect-ratio: 4 / 3; } }
+.ix-rino img { object-position: 40% 30%; }
+.ix-armonizacion img { object-position: 47% 40%; }
+.ix-alectomia img { object-position: 82% 50%; }
+@media (min-width: 1100px) {
+  .index { grid-template-columns: minmax(0, 1fr); }
+  .index-row { display: flex; gap: 12px; height: clamp(360px, 32vw, 440px); container-type: inline-size; }
+  .index a { --open: 0; flex: 1 1 0; aspect-ratio: auto; transition: flex-grow .6s var(--ease); }
+  .index-row:not(:hover, :focus-within) a:nth-child(2), .index-row:last-child:not(:hover, :focus-within) a:nth-child(1), .index a:hover, .index-row:not(:hover) a:focus-visible { --open: 1; flex-grow: 2.6; }
+  .index-row:last-child:not(:hover, :focus-within) a:nth-child(2) { --open: 0; flex-grow: 1; }
+  .index img { inset: 0 auto 0 50%; width: 40cqw; max-width: none; transform: translateX(calc(-50% + (1 - var(--open)) * var(--x, 0%))); transition: transform .6s var(--ease); }
+  .index-n { right: 8px; font-size: clamp(18px, 1.65vw, 25px); transform: translateY(calc(var(--open) * -30px)); transition: transform .45s var(--ease), color .2s; }
+  .index-t { display: block; white-space: nowrap; opacity: var(--open); transition: opacity .3s; }
+  .index a:hover .index-n { color: var(--gold); }
+  .ix-botox { --x: -14%; } .ix-alectomia { --x: -26%; } .ix-rino { --x: 14%; } .ix-armonizacion { --x: 3%; } .ix-labios { --x: -8%; } .ix-capilar { --x: -12%; }
+  .ix-alectomia img { object-position: 50% 50%; }
 }
 
 /* Videos */
@@ -430,9 +443,6 @@ img[src*="rino-aplicacion"] { object-position: 50% 88%; }
   .map-out p { margin: 14px 0 18px; }
   .map-out .btn { flex: 1; padding: 0 16px; }
   .doc-r > img { order: 0; }
-  .index a { grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto; gap: 2px 18px; padding: 12px 0; }
-  .index img { display: block; grid-row: span 2; width: 76px; height: 88px; object-fit: cover; border-radius: var(--r); }
-  .index-n { align-self: end; } .index-t { align-self: start; font-size: 16px; line-height: 1.4; }
   .reel-row { grid-auto-columns: 68vw; }
   .where-grid { gap: 0; }
   .where-grid .where-main { min-height: 400px; }

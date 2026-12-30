@@ -230,9 +230,12 @@ const faceMap = () => `
   </div>
 </section>`;
 
+// Dos filas de fotos altas: la señalada se abre y las demás ceden espacio
 const procIndex = () => `
-<div class="index">${SERVICES.map(s => `
-  <a href="${procHref(s.id)}"><img src="/assets/${s.img}" alt=""><span class="index-n">${short(s)}</span><span class="index-t">${s.line}</span></a>`).join('')}
+<div class="index">${[SERVICES.slice(0, 5), SERVICES.slice(5)].map(row => `
+  <div class="index-row">${row.map(s => `
+    <a class="ix-${s.id}" href="${procHref(s.id)}"><img src="/assets/${s.tile || s.img}" alt=""><span class="index-n">${short(s)}</span><span class="index-t">${s.line}</span></a>`).join('')}
+  </div>`).join('')}
 </div>`;
 
 function home() {
