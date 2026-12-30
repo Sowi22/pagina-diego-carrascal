@@ -292,9 +292,10 @@ function home() {
   </div>
 </div></section>
 
-<section class="wrap steps" aria-labelledby="cita">
-  <div class="intro"><h2 class="h2" id="cita">Así es tu primera cita</h2><p>Primero te escucha y te examina. Tú decides después.</p></div>
+<section class="wrap path" aria-labelledby="cita">
+  <h2 class="h2" id="cita">Así es tu primera cita</h2>
   <ol>${FIRST_VISIT.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
+  <a class="btn" href="/contacto">Agendar valoración</a>
 </section>
 
 <section class="wrap where" aria-labelledby="donde">
