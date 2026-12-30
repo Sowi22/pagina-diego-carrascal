@@ -133,7 +133,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="icon" href="/assets/img/marca/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/img/marca/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/marca/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/belleza.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${V.css}">
 <script src="/script.js?v=${V.js}" defer></script>

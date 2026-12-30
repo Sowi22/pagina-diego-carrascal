@@ -29,7 +29,7 @@
   };
   burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false); });
-  matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches && document.body.classList.contains('menu-open')) setMenu(false); });
+  matchMedia('(min-width: 1241px)').addEventListener('change', e => { if (e.matches && document.body.classList.contains('menu-open')) setMenu(false); });
   addEventListener('pageshow', e => { if (e.persisted) { document.body.classList.remove('menu-open'); menu.inert = true; burger.setAttribute('aria-expanded', false); } });
 
   /* Videos de vista previa: cargan y se reproducen solo cuando se ven */
