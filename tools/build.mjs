@@ -246,9 +246,8 @@ const procLinks = ids => ids.map(id => `<a href="${procHref(id)}">${short(svc(id
 const wishes = () => `
 <div class="wishes">${WISHES.map(([img, title, text, ids]) => `
   <article><a class="wish-pic" href="${procHref(ids[0])}" tabindex="-1" aria-hidden="true"><img src="/assets/img/antes-despues/${img}.jpg" alt=""></a>
-    <div class="wish-body"><h3>${title}</h3><div class="wish-more"><div><p class="wish-text">${text}</p><p class="wish-links">${procLinks(ids)}</p></div></div></div></article>`).join('')}
-</div>`;
-const wishEnd = () => `
+    <h3>${title}</h3><p class="wish-text">${text}</p><p class="wish-links">${procLinks(ids)}</p></article>`).join('')}
+</div>
 <div class="wish-end"><p class="wish-links"><span>Cuerpo y cabello</span>${procLinks(['crio', 'capilar'])}</p>
   <div class="acts"><a class="btn" href="/contacto">Agendar valoración</a><a class="btn btn-o" href="/procedimientos">Ver procedimientos</a></div></div>`;
 
@@ -272,11 +271,10 @@ function home() {
   <p><strong>Docente</strong>de otros médicos</p>
 </section>
 
-<section class="scene scene-wish" aria-labelledby="lista"><div class="stage"><div class="wrap">
+<section class="wrap list" aria-labelledby="lista">
   <div class="intro"><h2 class="h2" id="lista">¿Qué te gustaría mejorar?</h2><p>Elige lo que te preocupa y mira cómo te puede ayudar el doctor.</p></div>
   ${wishes()}
-</div></div></section>
-<div class="wrap">${wishEnd()}</div>
+</section>
 
 <section class="reels" aria-labelledby="videos">
   <div class="wrap intro"><h2 class="h2" id="videos">Míralo en pacientes reales</h2><p>Así se ven los tratamientos en la consulta del doctor. <a href="/resultados">Ver antes y después</a></p></div>
@@ -294,11 +292,10 @@ function home() {
   </div>
 </div></section>
 
-<section class="scene scene-visit" aria-labelledby="cita"><div class="stage"><div class="wrap">
+<section class="wrap steps" aria-labelledby="cita">
   <div class="intro"><h2 class="h2" id="cita">Así es tu primera cita</h2><p>Primero te escucha y te examina. Tú decides después.</p></div>
-  <ol class="visit">${FIRST_VISIT.map(([t, x], i) => `<li><img src="/assets/img/antes-despues/cita-${i + 1}.jpg" alt=""><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
-  <div class="visit-line" aria-hidden="true"></div>
-</div></div></section>
+  <ol>${FIRST_VISIT.map(([t, x]) => `<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ol>
+</section>
 
 <section class="wrap where" aria-labelledby="donde">
   <h2 class="h2" id="donde">Medellín, Apartadó o desde donde estés</h2>

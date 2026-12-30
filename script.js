@@ -66,43 +66,6 @@
     openPlayer(f, b.dataset.title);
   }));
 
-  /* Escenas: la pantalla queda fija mientras el scroll hace avanzar el contenido */
-  const scenes = reduce ? [] : $$('.scene').map(el => {
-    el.classList.add('on');
-    const visit = el.matches('.scene-visit');
-    const items = $$(visit ? '.visit li' : 'article', el);
-    const o = { el, visit, items, now: -1 };
-    o.size = () => {
-      o.travel = visit ? Math.max(0, $('.visit', el).scrollWidth - $('.wrap', el).clientWidth) : 0;
-      o.run = visit ? Math.max(o.travel * 1.25, innerHeight * 1.5) : innerHeight * 0.95 * items.length;
-      el.style.height = innerHeight + o.run + 'px';
-    };
-    o.go = i => scrollTo({ top: el.offsetTop + o.run * (i + 0.5) / items.length, behavior: 'smooth' });
-    if (!visit) items.forEach((it, i) => {
-      $('h3', it).addEventListener('click', () => o.go(i));
-      it.addEventListener('focusin', e => { if (o.now !== i && e.target.matches(':focus-visible')) o.go(i); });
-    });
-    return o;
-  });
-  const clamp = v => Math.min(1, Math.max(0, v));
-  const drawScenes = () => scenes.forEach(o => {
-    const p = clamp(-o.el.getBoundingClientRect().top / o.run), n = o.items.length;
-    const i = o.visit ? Math.round(p * (n - 1)) : Math.min(n - 1, Math.floor(p * n + 0.12));
-    if (i !== o.now) { o.now = i; o.items.forEach((x, k) => x.classList.toggle('is-on', k === i)); }
-    if (o.visit) {
-      o.el.style.setProperty('--x', -p * o.travel + 'px');
-      o.el.style.setProperty('--p', p);
-    } else o.items.forEach((x, k) => { if (k) x.style.setProperty('--r1', k <= i ? 1 : 0); });
-  });
-  if (scenes.length) {
-    let w = 0, tick = 0;
-    const fit = () => { if (innerWidth === w && matchMedia('(pointer: coarse)').matches) return; w = innerWidth; scenes.forEach(o => o.size()); drawScenes(); };
-    fit();
-    addEventListener('resize', fit);
-    addEventListener('load', () => { w = 0; fit(); });
-    addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; drawScenes(); }); }, { passive: true });
-  }
-
   /* Antes y después: la línea acompaña el scroll hasta que la persona la toma */
   const cmps = $$('.cmp').map(el => {
     const c = { el, input: $('input', el), free: false };
