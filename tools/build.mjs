@@ -31,7 +31,7 @@ const PAGES = [
     title: 'Procedimientos estéticos en Medellín | Dr. Diego Carrascal',
     description: 'Botox, rinomodelación sin cirugía, relleno de labios, armonización facial, bioestimulación, ojeras, alectomía, criolipólisis, terapias capilares y láser CO₂ en Medellín y Apartadó.',
     faq: FAQ_PROC, body: procedures },
-  { id: 'resultados', path: '/resultados', file: 'resultados.html', label: 'Antes y después', type: 'CollectionPage', nav: 1,
+  { id: 'resultados', path: '/resultados', file: 'resultados.html', label: 'Resultados', type: 'CollectionPage', nav: 1,
     title: 'Antes y después | Resultados del Dr. Diego Carrascal en Medellín',
     description: 'Antes y después de labios, rejuvenecimiento facial, rinomodelación, Ultraformer y láser CO₂ con el Dr. Diego Carrascal en Medellín. Fotos y videos de la consulta.', body: results },
   { id: 'quienes-somos', path: '/quienes-somos', file: 'quienes-somos.html', label: 'El doctor', type: 'AboutPage', nav: 1,
@@ -292,7 +292,7 @@ function home() {
 </section>
 
 <section class="reels" aria-labelledby="videos">
-  <div class="wrap intro"><h2 class="h2" id="videos">Míralo en pacientes reales</h2><p>Así se ven los tratamientos en la consulta del doctor. <a href="/resultados">Ver antes y después</a></p></div>
+  <div class="wrap intro"><h2 class="h2" id="videos">Míralo en pacientes reales</h2><p>Así se ven los tratamientos en la consulta del doctor. <a href="/resultados">Ver más resultados</a></p></div>
   <div class="reel-row" id="curve" tabindex="0" role="group" aria-label="Videos de la consulta">${['labios-resultado', 'rinomodelacion', 'toxina', 'labios-consulta', 'laser-co2'].map(video).join('')}</div>
 </section>
 
@@ -411,8 +411,8 @@ ${faqBlock(d.faq, `Dudas sobre ${name[0].toLowerCase() + name.slice(1)}`)}
 function results() {
   const shot = (f, t, x) => `<figure><img src="/assets/img/antes-despues/${f}.jpg" alt="${t}"><figcaption><strong>${t}</strong><span>${x}</span></figcaption></figure>`;
   return `
-<section class="wrap ph"><h1 class="big">Antes y después</h1><p>Casos y videos de la consulta del Dr. Diego Carrascal en Medellín.</p></section>
-<section class="wrap proof" aria-label="Comparaciones">
+<section class="wrap ph"><h1 class="big">Resultados</h1><p>Casos y videos de la consulta del Dr. Diego Carrascal en Medellín.</p></section>
+<section class="solo-movil wrap proof" aria-label="Comparaciones">
   <div class="proof-grid">
     ${compare('rostro-antes', 'rostro-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.', 'cmp-xl')}
     ${compare('labios-2-antes', 'labios-2-despues', 'Labios', 'Volumen y color.')}

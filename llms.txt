@@ -34,7 +34,7 @@
 ## Páginas
 - [Inicio](https://pagina-diego-carrascal-7xmd.vercel.app/): Medicina estética en Medellín con el Dr. Diego Carrascal: botox, rinomodelación, labios, armonización facial, Radiesse, Sculptra y láser CO₂. Mira los antes y después y agenda tu valoración.
 - [Procedimientos](https://pagina-diego-carrascal-7xmd.vercel.app/procedimientos): Botox, rinomodelación sin cirugía, relleno de labios, armonización facial, bioestimulación, ojeras, alectomía, criolipólisis, terapias capilares y láser CO₂ en Medellín y Apartadó.
-- [Antes y después](https://pagina-diego-carrascal-7xmd.vercel.app/resultados): Antes y después de labios, rejuvenecimiento facial, rinomodelación, Ultraformer y láser CO₂ con el Dr. Diego Carrascal en Medellín. Fotos y videos de la consulta.
+- [Resultados](https://pagina-diego-carrascal-7xmd.vercel.app/resultados): Antes y después de labios, rejuvenecimiento facial, rinomodelación, Ultraformer y láser CO₂ con el Dr. Diego Carrascal en Medellín. Fotos y videos de la consulta.
 - [El doctor](https://pagina-diego-carrascal-7xmd.vercel.app/quienes-somos): Conoce al Dr. Diego Carrascal: médico de la Universidad del Sinú, Máster en Medicina Estética de la Universidad de Alcalá (Madrid), docente y con más de 5.000 pacientes atendidos.
 - [Sedes](https://pagina-diego-carrascal-7xmd.vercel.app/sedes): Consultorio del Dr. Diego Carrascal en Medellín (Edificio Xerox, Cra. 43A #15 Sur 15, piso 8, El Poblado) y sede en Apartadó, Urabá. Horario, mapa, cómo llegar y valoración virtual.
 - [Turismo médico](https://pagina-diego-carrascal-7xmd.vercel.app/turismo): ¿Vienes de otra ciudad o país? Planea tu tratamiento estético en Medellín: valoración virtual, dónde hospedarte, itinerario de cinco días y qué hacer en la ciudad.
