@@ -3,7 +3,7 @@ import { PHONE } from './marca.mjs';
 // Datos del sitio: servicios, turismo y preguntas frecuentes. Las páginas se arman en build.mjs.
 
 export const SERVICES = [
-  { id: 'botox', name: 'Toxina botulínica (Botox)', img: 'video/aplicacion-loop.jpg', line: 'Suaviza arrugas sin perder tu expresión.', points: [
+  { id: 'botox', name: 'Toxina botulínica (Botox)', img: 'img/antes-despues/toxina.jpg', line: 'Suaviza arrugas sin perder tu expresión.', points: [
     'Suaviza arrugas y líneas de expresión en frente, entrecejo y contorno de ojos.',
     'Resultados naturales y armónicos, sin perder la expresión facial.',
     'Efecto rejuvenecedor, con un rostro más fresco y descansado.'] },

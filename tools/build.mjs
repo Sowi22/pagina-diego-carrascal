@@ -84,8 +84,8 @@ const video = k => `
 const compare = (a, b, title, note, cls = '') => `
 <figure class="cmp ${cls}">
   <div class="cmp-box">
-    <img src="/assets/img/casos/${b}.jpg" alt="${title}, después">
-    <img class="cmp-a" src="/assets/img/casos/${a}.jpg" alt="${title}, antes">
+    <img src="/assets/img/antes-despues/${b}.jpg" alt="${title}, después">
+    <img class="cmp-a" src="/assets/img/antes-despues/${a}.jpg" alt="${title}, antes">
     <span class="cmp-l" aria-hidden="true">Antes</span><span class="cmp-r" aria-hidden="true">Después</span>
     <span class="cmp-bar" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: ${title}">
@@ -204,12 +204,12 @@ ${footer(p)}
 
 // Puntos sobre la foto: zona, nombre accesible, tratamiento y lo que se muestra al tocarla
 const MAP = [
-  ['labios', 'Labios', 'labios', () => compare('labios-2-antes', 'labios-2-despues', 'Labios', 'Volumen y color.')],
+  ['labios', 'Labios', 'labios', () => compare('labios-2-antes-ancho', 'labios-2-despues-ancho', 'Labios', 'Volumen y color.')],
   ['frente', 'Frente', 'botox', () => video('toxina')],
   ['ojos', 'Ojeras', 'ojeras'],
   ['nariz', 'Nariz', 'rino'],
   ['piel', 'Mejilla', 'bio'],
-  ['contorno', 'Mandíbula', 'armonizacion', () => compare('rejuvenecimiento-antes', 'rejuvenecimiento-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado.')],
+  ['contorno', 'Mandíbula', 'armonizacion', () => compare('rostro-antes-ancho', 'rostro-despues-ancho', 'Rejuvenecimiento facial', 'Un rostro más descansado.')],
   ['cabello', 'Cabello', 'capilar'],
 ];
 
@@ -257,7 +257,7 @@ function home() {
 <section class="wrap proof" aria-labelledby="antes">
   <div class="proof-head"><h2 class="big" id="antes">El antes y el después</h2><p>Arrastra la línea y compara.</p></div>
   <div class="proof-grid">
-    ${compare('rejuvenecimiento-antes', 'rejuvenecimiento-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.', 'cmp-xl')}
+    ${compare('rostro-antes', 'rostro-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.', 'cmp-xl')}
     ${compare('labios-2-antes', 'labios-2-despues', 'Labios', 'Volumen y color.')}
     ${compare('labios-1-antes', 'labios-1-despues', 'Labios', 'Hidratación y definición.')}
   </div>
@@ -316,7 +316,7 @@ ${faqBlock(FAQ_PROC, 'Lo que más nos preguntan')}`;
 
 const PROC_CASES = {
   labios: () => compare('labios-2-antes', 'labios-2-despues', 'Labios', 'Volumen y color.') + compare('labios-1-antes', 'labios-1-despues', 'Labios', 'Hidratación y definición.'),
-  armonizacion: () => compare('rejuvenecimiento-antes', 'rejuvenecimiento-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.'),
+  armonizacion: () => compare('rostro-antes', 'rostro-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.'),
 };
 
 const STEPS = [
@@ -381,12 +381,12 @@ ${faqBlock(d.faq, `Dudas sobre ${name[0].toLowerCase() + name.slice(1)}`)}
 /* ---------------- Resultados ---------------- */
 
 function results() {
-  const shot = (f, t, x) => `<figure><img src="/assets/img/casos/${f}.jpg" alt="${t}"><figcaption><strong>${t}</strong><span>${x}</span></figcaption></figure>`;
+  const shot = (f, t, x) => `<figure><img src="/assets/img/antes-despues/${f}.jpg" alt="${t}"><figcaption><strong>${t}</strong><span>${x}</span></figcaption></figure>`;
   return `
 <section class="wrap ph"><h1 class="big">Antes y después</h1><p>Casos y videos de la consulta del Dr. Diego Carrascal en Medellín.</p></section>
 <section class="wrap proof" aria-label="Comparaciones">
   <div class="proof-grid">
-    ${compare('rejuvenecimiento-antes', 'rejuvenecimiento-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.', 'cmp-xl')}
+    ${compare('rostro-antes', 'rostro-despues', 'Rejuvenecimiento facial', 'Un rostro más descansado, con la misma expresión.', 'cmp-xl')}
     ${compare('labios-2-antes', 'labios-2-despues', 'Labios', 'Volumen y color.')}
     ${compare('labios-1-antes', 'labios-1-despues', 'Labios', 'Hidratación y definición.')}
   </div>
@@ -398,10 +398,10 @@ function results() {
 <section class="wrap shots" aria-labelledby="galeria">
   <h2 class="h2" id="galeria">De cerca</h2>
   <div class="shots-grid">
-    ${shot('labios-definicion', 'Labios', 'Definición sin excesos.')}
-    ${shot('rino-perfil-2', 'Rinomodelación', 'Perfil armónico, sin cirugía.')}
-    ${shot('labios-volumen', 'Labios', 'Volumen natural.')}
-    ${shot('ultraformer-2', 'Ultraformer MPT', 'Perfilamiento de la mandíbula.')}
+    ${shot('galeria-labios', 'Labios', 'Definición sin excesos.')}
+    ${shot('galeria-perfil', 'Rinomodelación', 'Perfil armónico, sin cirugía.')}
+    ${shot('galeria-volumen', 'Labios', 'Volumen natural.')}
+    ${shot('galeria-mandibula', 'Ultraformer MPT', 'Perfilamiento de la mandíbula.')}
   </div>
   <p class="note">Los resultados varían según cada paciente. El doctor te dirá qué puedes esperar en tu caso.</p>
 </section>
