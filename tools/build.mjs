@@ -76,7 +76,8 @@ const REELS = [
 // Vista previa sin sonido; al tocarla se abre el video completo
 const video = k => `
 <button type="button" class="clip" data-video="/assets/video/${k}.mp4" data-poster="/assets/video/${k}.jpg" data-title="${VIDEOS[k][0]}">
-  <video data-loop="/assets/video/${k}-loop.mp4" poster="/assets/video/${k}.jpg" muted loop playsinline preload="none" width="720" height="1280" aria-hidden="true"></video>
+  <img src="/assets/video/${k}.webp" alt="" width="640" height="1138">
+  <video data-loop="/assets/video/${k}-loop.mp4" muted loop playsinline preload="none" width="720" height="1280" aria-hidden="true"></video>
   <span class="clip-cap"><strong>${VIDEOS[k][0]}</strong><span>${VIDEOS[k][1]}</span></span>
   <span class="play">${icon('play')}<span class="sr">Ver video con sonido</span></span>
 </button>`;
@@ -437,7 +438,7 @@ function places() {
   return `
 <section class="wrap ph"><h1 class="big">Medellín y Apartadó</h1><p>Dos sedes y una opción virtual si estás lejos.</p></section>
 <section class="wrap place" id="medellin">
-  <div class="place-pic"><video data-loop="/assets/video/recepcion-loop.mp4" poster="/assets/video/recepcion-loop.jpg" muted loop playsinline preload="none" width="720" height="940" aria-label="Recepción del consultorio en Medellín"></video></div>
+  <div class="place-pic"><video data-loop="/assets/video/recepcion-loop.mp4" poster="/assets/video/recepcion-loop.webp" muted loop playsinline preload="none" width="720" height="940" aria-label="Recepción del consultorio en Medellín"></video></div>
   <div><h2 class="h2">Medellín, El Poblado</h2><p>Consultorio en Nexus Medicina Estética.</p>
     <dl><div><dt>Dirección</dt><dd>${ADDRESS}</dd></div><div><dt>Horario</dt><dd>${HOURS}</dd></div><div><dt>WhatsApp</dt><dd><a href="${WA_HI}" target="_blank" rel="noopener">${PHONE}</a></dd></div></dl>
     <div class="acts"><a class="btn" href="/contacto?sede=medellin">Agendar en Medellín</a><a class="btn btn-o" href="${MAPS}" target="_blank" rel="noopener">Cómo llegar</a></div></div>

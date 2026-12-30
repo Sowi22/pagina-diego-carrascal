@@ -36,4 +36,6 @@ for (const f of readdirSync('assets/img', { recursive: true }).map(x => x.replac
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `assets/img/${f}`, '-vf', `scale='min(${max},iw)':-2:flags=lanczos`, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', `assets/img/${f.replace(/jpg$/, 'webp')}`]);
   n++;
 }
+for (const f of readdirSync('assets/video').filter(x => x.endsWith('.jpg')))
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `assets/video/${f}`, '-vf', "scale='min(640,iw)':-2:flags=lanczos", '-frames:v', '1', '-c:v', 'libwebp', '-quality', '78', `assets/video/${f.replace(/jpg$/, 'webp')}`]);
 console.log(`✓ ${n} copias ligeras`);
