@@ -541,6 +541,8 @@ const polish = html => {
     const src = (a.match(/\ssrc="([^"]+)"/) || [])[1];
     if (!/\swidth=/.test(a)) { const d = imgSize(src); if (d) a += ` width="${d[0]}" height="${d[1]}"`; }
     if (!/\sloading=/.test(a)) a += ' loading="lazy"';
+    const ligera = src.replace(/\.jpg$/, '.webp');
+    if (ligera !== src && existsSync(join(ROOT, ligera))) a = a.replace(src, ligera);
     return `<img${a} decoding="async">`;
   });
 };

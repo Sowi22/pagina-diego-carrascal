@@ -26,3 +26,14 @@ const fotos = [
 for (const [out, src, crop, size, pre] of fotos)
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `${SRC}${src}.jpg`, '-vf', `${pre ? pre + ',' : ''}crop=${crop},scale=${size}:flags=lanczos`, '-frames:v', '1', '-q:v', '3', `${OUT}${out}.jpg`]);
 console.log(`✓ ${fotos.length} fotos`);
+
+// Copia ligera (.webp) de cada foto; build.mjs la usa sola en las páginas y deja el .jpg para buscadores y redes
+import { readdirSync } from 'node:fs';
+let n = 0;
+for (const f of readdirSync('assets/img', { recursive: true }).map(x => x.replaceAll('\\', '/'))) {
+  if (!f.endsWith('.jpg') || f === 'compartir.jpg') continue;
+  const max = /medellin-noche|retrato/.test(f) ? 1400 : f.startsWith('turismo/') ? 1100 : 1000;
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', `assets/img/${f}`, '-vf', `scale='min(${max},iw)':-2:flags=lanczos`, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', `assets/img/${f.replace(/jpg$/, 'webp')}`]);
+  n++;
+}
+console.log(`✓ ${n} copias ligeras`);
