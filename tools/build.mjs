@@ -23,7 +23,7 @@ const V = { css: hash('styles.css'), js: hash('script.js') };
 /* ---------------- Páginas ---------------- */
 
 const PAGES = [
-  { id: 'inicio', path: '/', file: 'index.html', label: 'Inicio', type: 'WebPage',
+  { id: 'inicio', path: '/', file: 'index.html', label: 'Inicio', type: 'WebPage', nav: 1,
     title: 'Dr. Diego Carrascal | Medicina estética en Medellín y Apartadó',
     description: 'Medicina estética en Medellín con el Dr. Diego Carrascal: botox, rinomodelación, labios, armonización facial, Radiesse, Sculptra y láser CO₂. Mira los antes y después y agenda tu valoración.',
     faq: FAQ_HOME, body: home },

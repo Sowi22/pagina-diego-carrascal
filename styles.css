@@ -66,6 +66,8 @@ h1, h2, h3, .big, .h2, .h3 { font-family: var(--display); font-weight: 400; lett
 
 /* Cabecera */
 .top { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 28px; height: 80px; padding: 0 max(var(--gut), (100% - 1280px) / 2); transition: transform .45s var(--ease), background-color .3s; }
+.top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -32px; background: linear-gradient(rgb(8 9 14 / .88), rgb(8 9 14 / .6) 55%, transparent); pointer-events: none; transition: opacity .3s; }
+.top.is-solid::before { opacity: 0; }
 .top.is-solid { background-color: rgb(8 9 14 / .94); }
 .top.is-away { transform: translateY(-100%); }
 .top:focus-within { transform: none; }
@@ -74,6 +76,7 @@ h1, h2, h3, .big, .h2, .h3 { font-family: var(--display); font-weight: 400; lett
 .top-nav { display: flex; gap: 26px; }
 .top-nav a { padding: 12px 0; font-size: 18px; font-weight: 500; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .top-nav a:hover, .top-nav a[aria-current] { color: var(--gold); }
+@media (min-width: 1241px) and (max-width: 1370px) { .top { gap: 20px; } .top-nav { gap: 19px; } .top-nav a { font-size: 17px; } .top > a:first-child { flex: none; } .top > a:first-child img { width: 165px; } }
 .burger { display: none; position: relative; width: 48px; height: 48px; margin-right: -12px; }
 .burger span { position: absolute; left: 12px; width: 24px; height: 2px; top: 19px; background: var(--ink); transition: transform .3s var(--ease); }
 .burger span + span { top: 27px; }
