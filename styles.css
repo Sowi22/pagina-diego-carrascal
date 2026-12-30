@@ -124,16 +124,17 @@ figcaption { padding-top: 14px; font-size: 16px; color: var(--ink-2); line-heigh
 figcaption strong { display: block; color: var(--ink); font: 400 24px/1.2 var(--display); }
 
 /* Mapa del rostro: se toca la cara y al lado aparece el tratamiento */
-.map { display: grid; grid-template-columns: min(54%, 860px) minmax(0, 580px); justify-content: center; gap: clamp(32px, 4.5vw, 80px); align-items: center; padding-right: var(--gut); }
+.map { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px clamp(32px, 4.5vw, 64px); width: min(1280px, 100% - 2 * var(--gut));  margin-inline: auto; align-items: start; }
+.map-copy { display: contents; }
+.map .h2 { order: -1; grid-column: 1 / -1; }
 .map-photo { position: relative; cursor: pointer; }
-.map-photo img { width: 100%; }
+.map-photo img { width: 100%; border-radius: var(--r); }
 .map-media { overflow: hidden; border-radius: var(--r); aspect-ratio: 16 / 10; background: var(--bg-3); }
 .map-media > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .map-media .cmp, .map-media .cmp-box, .map-media .clip { height: 100%; aspect-ratio: auto; }
 .map-media figcaption, .map-media .clip-cap { display: none; }
 .map-media .clip::after { display: none; }
 .map-media .clip video { object-position: 50% 42%; }
-.map-out { margin-top: 28px; }
 .map-out h3 { margin-top: 24px; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; }
 .map-out p { margin: 8px 0 24px; color: var(--ink-2); font-size: 18px; }
 .pin { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; }
@@ -423,10 +424,7 @@ img[src*="rino-aplicacion"] { object-position: 50% 88%; }
   .proof-grid .cmp:not(.cmp-xl) .cmp-r { right: 8px; }
   .cmp-xl .cmp-box { flex: none; aspect-ratio: 4 / 5; min-height: 0; }
   .closing .wrap, .map, .doc, .doc-s, .doc-r, .faq, .facts, .px, .place, .two, .book, .where-grid { grid-template-columns: minmax(0, 1fr); }
-  .map { padding: 0; gap: 0; }
-  .map-copy { display: contents; }
-  .map .h2 { order: -1; margin: 0 var(--gut) 20px; }
-  .map-out { margin: 0; padding: 12px var(--gut) 0; }
+  .map { gap: 16px; }
   .map-out article { display: flex; flex-direction: column; }
   .map-out h3 { order: -1; margin: 6px 0 12px; }
   .map-out p { margin: 14px 0 18px; }

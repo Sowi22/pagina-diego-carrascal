@@ -19,7 +19,7 @@ export const SERVICES = [
     'Volumen, definición e hidratación en un solo tratamiento.',
     'Diseño personalizado que respeta tus facciones.',
     'Labios armónicos y elegantes, sin exageraciones.'] },
-  { id: 'bio', name: 'Bioestimulación (Radiesse y Sculptra)', img: 'img/consulta/doctor-aplicando.jpg', line: 'Activa tu propio colágeno y recupera firmeza.', points: [
+  { id: 'bio', name: 'Bioestimulación (Radiesse y Sculptra)', img: 'img/srv-armonizacion.jpg', line: 'Activa tu propio colágeno y recupera firmeza.', points: [
     'Bioestimuladores que activan la producción natural de colágeno.',
     'Mejoran la firmeza y la calidad de la piel de forma progresiva.',
     'Resultados sofisticados y naturales, sin cambiar tus rasgos.'] },
