@@ -149,31 +149,17 @@ figcaption strong { display: block; color: var(--ink); font: 400 24px/1.2 var(--
 
 /* Lista de procedimientos */
 .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; margin-bottom: clamp(24px, 3.5vw, 48px); }
-.index { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-.index-row { display: contents; }
-.index a { position: relative; display: block; min-width: 0; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--r); background: var(--bg-3); text-decoration: none; }
-.index img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.index a::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(8 9 14 / .92)); }
-.index-n, .index-t { position: absolute; z-index: 1; left: 16px; right: 12px; bottom: 16px; }
-.index-n { font: 400 clamp(20px, 1.75vw, 25px)/1.12 var(--display); }
-.index-t { display: none; color: var(--ink); font-size: 16px; line-height: 1.35; }
-@media (min-width: 761px) and (max-width: 1099px) { .index a { aspect-ratio: 4 / 3; } }
-.ix-rino img { object-position: 40% 30%; }
-.ix-armonizacion img { object-position: 47% 40%; }
-.ix-alectomia img { object-position: 82% 50%; }
-@media (min-width: 1100px) {
-  .index { grid-template-columns: minmax(0, 1fr); }
-  .index-row { display: flex; gap: 12px; height: clamp(360px, 32vw, 440px); container-type: inline-size; }
-  .index a { --open: 0; flex: 1 1 0; aspect-ratio: auto; transition: flex-grow .6s var(--ease); }
-  .index-row:not(:hover, :focus-within) a:nth-child(2), .index-row:last-child:not(:hover, :focus-within) a:nth-child(1), .index a:hover, .index-row:not(:hover) a:focus-visible { --open: 1; flex-grow: 2.6; }
-  .index-row:last-child:not(:hover, :focus-within) a:nth-child(2) { --open: 0; flex-grow: 1; }
-  .index img { inset: 0 auto 0 50%; width: 40cqw; max-width: none; transform: translateX(calc(-50% + (1 - var(--open)) * var(--x, 0%))); transition: transform .6s var(--ease); }
-  .index-n { right: 8px; font-size: clamp(18px, 1.65vw, 25px); transform: translateY(calc(var(--open) * -30px)); transition: transform .45s var(--ease), color .2s; }
-  .index-t { display: block; white-space: nowrap; opacity: var(--open); transition: opacity .3s; }
-  .index a:hover .index-n { color: var(--gold); }
-  .ix-botox { --x: -14%; } .ix-alectomia { --x: -26%; } .ix-rino { --x: 14%; } .ix-armonizacion { --x: 3%; } .ix-labios { --x: -8%; } .ix-capilar { --x: -12%; }
-  .ix-alectomia img { object-position: 50% 50%; }
-}
+.wishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(20px, 2.8vw, 40px); margin-top: clamp(24px, 3.5vw, 48px); }
+.wish-pic { display: block; overflow: hidden; border-radius: var(--r); background: var(--bg-3); }
+.wish-pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .9s var(--ease); }
+.wishes article:hover img { transform: scale(1.03); }
+.wishes h3 { margin-top: 24px; font-size: clamp(27px, 2.4vw, 34px); line-height: 1.12; text-wrap: balance; }
+.wish-links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 10px; }
+.wish-links a { padding: 6px 0; color: var(--ink-2); text-decoration-color: var(--line); text-underline-offset: 5px; transition: color .2s; }
+.wish-links a:hover { color: var(--gold); }
+.wish-links span { padding: 6px 0; color: var(--ink); }
+.wish-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.wish-end .wish-links { margin: 0; }
 
 /* Videos */
 .reel-row { display: grid; grid-auto-flow: column; grid-auto-columns: max(270px, (100% - 48px) / 4); gap: 16px; margin-top: clamp(24px, 3.5vw, 48px); padding: 6px max(var(--gut), (100% - 1280px) / 2) 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--gut), (100% - 1280px) / 2); scrollbar-width: thin; scrollbar-color: var(--gold-d) transparent; }
@@ -444,6 +430,9 @@ img[src*="rino-aplicacion"] { object-position: 50% 88%; }
   .map-out .btn { flex: 1; padding: 0 16px; }
   .doc-r > img { order: 0; }
   .reel-row { grid-auto-columns: 68vw; }
+  .wishes { grid-template-columns: minmax(0, 1fr); }
+  .wish-pic img { aspect-ratio: 1; object-position: 50% 30%; }
+  .wishes h3 { margin-top: 18px; }
   .where-grid { gap: 0; }
   .where-grid .where-main { min-height: 400px; }
   .where-grid a:not(.where-main) { padding: 24px 0; }

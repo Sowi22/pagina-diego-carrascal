@@ -230,13 +230,20 @@ const faceMap = () => `
   </div>
 </section>`;
 
-// Dos filas de fotos altas: la señalada se abre y las demás ceden espacio
-const procIndex = () => `
-<div class="index">${[SERVICES.slice(0, 5), SERVICES.slice(5)].map(row => `
-  <div class="index-row">${row.map(s => `
-    <a class="ix-${s.id}" href="${procHref(s.id)}"><img src="/assets/${s.tile || s.img}" alt=""><span class="index-n">${short(s)}</span><span class="index-t">${s.line}</span></a>`).join('')}
-  </div>`).join('')}
-</div>`;
+// Tres deseos con pacientes reales; debajo, los tratamientos que llevan a cada uno
+const WISHES = [
+  ['deseo-perfil', 'Un perfil que te encante', 'Paciente de perfil después de su rinomodelación', ['rino', 'alectomia']],
+  ['deseo-labios', 'Labios que se roban la mirada', 'Paciente con los labios recién definidos', ['labios']],
+  ['deseo-rostro', 'Un rostro descansado', 'Paciente al natural después de su toxina botulínica', ['botox', 'ojeras', 'armonizacion', 'bio', 'laser']],
+];
+const procLinks = ids => ids.map(id => `<a href="${procHref(id)}">${short(svc(id))}</a>`).join('');
+const wishes = () => `
+<div class="wishes">${WISHES.map(([img, title, alt, ids]) => `
+  <article><a class="wish-pic" href="${procHref(ids[0])}" tabindex="-1" aria-hidden="true"><img src="/assets/img/antes-despues/${img}.jpg" alt="${alt}"></a>
+    <h3>${title}</h3><p class="wish-links">${procLinks(ids)}</p></article>`).join('')}
+</div>
+<div class="wish-end"><p class="wish-links"><span>Cuerpo y cabello</span>${procLinks(['crio', 'capilar'])}</p>
+  <div class="acts"><a class="btn" href="/contacto">Agendar valoración</a><a class="btn btn-o" href="/procedimientos">Ver procedimientos</a></div></div>`;
 
 function home() {
   return `
@@ -266,8 +273,8 @@ function home() {
 ${faceMap()}
 
 <section class="wrap list" aria-labelledby="lista">
-  <div class="list-head"><h2 class="h2" id="lista">Lo que hace el doctor</h2><a class="more" href="/procedimientos">Ver todos los procedimientos</a></div>
-  ${procIndex()}
+  <h2 class="h2" id="lista">¿Qué te gustaría realzar?</h2>
+  ${wishes()}
 </section>
 
 <section class="wrap doc" aria-labelledby="doctor">

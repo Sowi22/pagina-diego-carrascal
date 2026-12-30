@@ -21,6 +21,10 @@ const fotos = [
   ['galeria-perfil', 'rino-perfil-2', '640:800:80:40', '800:1000'],
   ['galeria-volumen', 'labios-volumen', '920:1150:100:60', '800:1000'],
   ['galeria-mandibula', 'ultraformer-2', '464:580:0:0', '800:1000'],
+  // fotogramas de los videos del doctor, sin los subtítulos
+  ['deseo-perfil', 'video-perfil', '600:750:0:170', '960:1200'],
+  ['deseo-labios', 'video-labios', '720:900:0:120', '960:1200'],
+  ['deseo-rostro', 'video-rostro', '704:880:16:90', '960:1200'],
   ['toxina', 'aplicacion-loop', '720:600:0:280', '1260:1050'],
 ];
 for (const [out, src, crop, size, pre] of fotos)

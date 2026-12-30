@@ -7,11 +7,11 @@ export const SERVICES = [
     'Suaviza arrugas y líneas de expresión en frente, entrecejo y contorno de ojos.',
     'Resultados naturales y armónicos, sin perder la expresión facial.',
     'Efecto rejuvenecedor, con un rostro más fresco y descansado.'] },
-  { id: 'rino', name: 'Rinomodelación sin cirugía', img: 'img/casos/rino-aplicacion.jpg', tile: 'img/antes-despues/galeria-perfil.jpg', line: 'Mejora tu perfil sin pasar por un quirófano.', points: [
+  { id: 'rino', name: 'Rinomodelación sin cirugía', img: 'img/casos/rino-aplicacion.jpg', line: 'Mejora tu perfil sin pasar por un quirófano.', points: [
     'Mejora el perfil nasal sin cirugía ni anestesia general.',
     'Corrige imperfecciones como la giba y define la punta nasal con ácido hialurónico.',
     'Resultados inmediatos y naturales, con mayor armonía facial.'] },
-  { id: 'armonizacion', name: 'Armonización facial', img: 'img/casos/rino-perfil-1.jpg', tile: 'img/antes-despues/rostro-despues.jpg', line: 'Equilibrio y simetría, con un plan solo para ti.', points: [
+  { id: 'armonizacion', name: 'Armonización facial', img: 'img/casos/rino-perfil-1.jpg', line: 'Equilibrio y simetría, con un plan solo para ti.', points: [
     'Enfoque integral y personalizado, adaptado a la estructura de tu rostro.',
     'Equilibrio y simetría facial, respetando tus rasgos naturales.',
     'Combinación de técnicas avanzadas para resultados armónicos.'] },
