@@ -147,7 +147,7 @@ export const PROCS = {
   },
   laser: {
     slug: 'laser-co2-medellin', h1: 'Láser CO₂ en Medellín', alt: ['Láser CO2', 'Rejuvenecimiento con láser'], kind: 'Sin cirugía',
-    procType: 'NoninvasiveProcedure', body: 'Piel del rostro',
+    procType: 'NoninvasiveProcedure', body: 'Piel del rostro y del cuerpo',
     title: 'Láser CO₂ en Medellín | Manchas, cicatrices y rejuvenecimiento — Dr. Diego Carrascal',
     description: 'Láser CO₂ en Medellín para rejuvenecer la piel, mejorar manchas, cicatrices y líneas finas y estimular colágeno. Dr. Diego Carrascal, El Poblado.',
     intro: 'Renueva tu piel en profundidad: mejora manchas, cicatrices y líneas finas y recupera luminosidad.',
